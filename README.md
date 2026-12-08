@@ -13,6 +13,8 @@ A lightweight, customizable desktop GUI launcher built in Python (`tkinter`) des
 * **Duplicate Instance Protection:** Silently checks if a tool is already running before launching it to prevent multi-instance error popups.
 * **Broad Target Support:** Launches `.exe` files, `.lnk` / `.url` Windows shortcuts, web URLs (`http://` / `https://`), and executables with command-line flags (such as Overwolf apps).
 * **Zero Recompilation Required:** Everything is controlled via an external `tools.txt` file sitting next to the `.exe`.
+* **Auto-Close Companion Tools (`[close]`):** Automatically terminates tagged `.exe` helpers, `.lnk` targets, and Overwolf apps when you close the launcher.
+* **Quick Config Access (`⚙`):** Click the gear icon in the top-right corner of the launcher at any time to open `tools.txt` in your default text editor.
 
 ---
 
@@ -25,7 +27,7 @@ A lightweight, customizable desktop GUI launcher built in Python (`tkinter`) des
 3. Double-click `Launcher.exe` once. On its first run, it will generate a default `tools.txt` file and automatically open it in your default text editor.
 
 ### 2. Configure `tools.txt`
-Edit the generated `tools.txt` with the names and paths of the 3rd-party tools you want to manage (see the Configuration Guide below), then save and close the file.
+Edit the generated `tools.txt` with the names and paths of the 3rd-party tools you want to manage (see the Configuration Guide below), then save and close the file. You can also reopen `tools.txt` anytime by clicking the **⚙** icon in the top-right corner of the launcher.
 
 ### 3. Hook Into Steam
 1. Open **Steam** and go to your **Library**.
@@ -60,6 +62,7 @@ Add tags inside brackets `[ ]` after the tool's name to control how it behaves:
 | **`[both]`** | **Checkbox + Button.** Appears in both sections so you can auto-launch it with the game *or* open it manually later. |
 | **`[hidden]`** | **Hidden dependency.** Does not appear in the UI and will not auto-launch on its own; only runs when triggered by another tool's `[with: ...]` tag. |
 | **`[with: A, B]`** | **Chained launch.** Automatically launches tools `A` and `B` (defined elsewhere in `tools.txt`) right before launching this tool. Works on both checkboxes and buttons. |
+| **`[close]`** | **Auto-close on exit.** Automatically terminates the `.exe` (including resolved `.lnk` targets and Overwolf apps) when you close the launcher window. Web URLs are safely ignored. |
 
 ### Supported Path Types
 * **Standard Executables:** `C:\Path\To\App.exe`
@@ -78,7 +81,7 @@ Awakened PoE Trade = C:\Users\You\AppData\Local\Programs\Awakened PoE Trade\Awak
 
 # Hidden background helper + Button that launches both together
 Trade Macro Helper [hidden] = C:\Tools\Helper.exe
-PoE Overlay [button] [with: Trade Macro Helper] = C:\Tools\Overlay.lnk
+PoE Overlay [button] [close] [with: Trade Macro Helper] = C:\Tools\Overlay.lnk
 
 # Both checkbox and quick-launch button
 Path of Building [both] = C:\Program Files\Path of Building Community\Path of Building.exe

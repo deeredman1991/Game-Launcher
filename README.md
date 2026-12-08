@@ -67,7 +67,7 @@ Add tags inside brackets `[ ]` after the tool's name to control how it behaves:
 * **Web Dashboards / URLs:** `https://17lands.com` or `http://localhost:3000`
 * **Executables with Arguments:** `"C:\Program Files (x86)\Overwolf\OverwolfLauncher.exe" -launchapp <APP_ID> -from-startmenu`
 
-### Example `tools.txt` (Multi-Game / General Setup)
+### Example `tools.txt` (General Setup)
 
 ```text
 Title = Path of Exile
@@ -95,7 +95,7 @@ If you want to modify the Python script or compile the `.exe` yourself:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com
+   git clone https://github.com/deeredman1991/Game-Launcher
    cd Game-Launcher
    ```
 2. *(Optional)* Create and activate a virtual environment (e.g., Conda or `venv`):

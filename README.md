@@ -56,7 +56,7 @@ Add tags inside brackets `[ ]` after the tool's name to control how it behaves:
 | Tag | Behavior |
 | :--- | :--- |
 | *(no tag)* | **Checkbox only.** Launches automatically when you click the main **Launch Game** button (if checked). Remembers its checked/unchecked state across sessions. |
-| **`[button]`** | **Button only.** Creates a standalone quick-launch button that opens the tool on click without closing the launcher. |
+| **`[button]`** | **Button only.** Creates a standalone quick-launch button that opens the tool on click. |
 | **`[both]`** | **Checkbox + Button.** Appears in both sections so you can auto-launch it with the game *or* open it manually later. |
 | **`[hidden]`** | **Hidden dependency.** Does not appear in the UI and will not auto-launch on its own; only runs when triggered by another tool's `[with: ...]` tag. |
 | **`[with: A, B]`** | **Chained launch.** Automatically launches tools `A` and `B` (defined elsewhere in `tools.txt`) right before launching this tool. Works on both checkboxes and buttons. |
